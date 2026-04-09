@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Lista de Tarefas</title>
+
+  <style>
+    :root {
+      --bg: #0b0b0b;
+      --text: #ffffff;
+      --accent: #a3ff12;
+      --input-bg: #1a1a1a;
+      --button-bg: #ffffff;
+      --button-text: #000000;
+    }
+
+    body.light {
+      --bg: #ffffff;
+      --text: #000000;
+      --accent: #2ecc71;
+      --input-bg: #f0f0f0;
+      --button-bg: #000000;
+      --button-text: #ffffff;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      width: 600px;
+      padding: 30px;
+      border-radius: 12px;
+    }
+
+    h1 {
+      color: var(--accent);
+      font-size: 48px;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      margin-bottom: 10px;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    input {
+      flex: 1;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #444;
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 16px;
+    }
+
+    button {
+      padding: 12px 20px;
+      border-radius: 8px;
+      border: none;
+      background: var(--button-bg);
+      color: var(--button-text);
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      margin: 8px 0;
+    }
+
+    .theme-toggle {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: var(--button-bg);
+      color: var(--button-text);
+      padding: 10px 15px;
+      border-radius: 50px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="theme-toggle" onclick="toggleTheme()">Claro</div>
+
+<div class="container">
+  <h1>Lista de tarefas</h1>
+
+  <div class="subtitle">Tarefas atuais:</div>
+
+  <div class="input-group">
+    <input type="text" id="taskInput" placeholder="Digite uma nova tarefa">
+    <button onclick="addTask()">Adicionar</button>
+  </div>
+
+  <ul id="taskList">
+    <li>• Adicionar estilos visuais</li>
+    <li>• Adicionar temas claros e escuros</li>
+    <li>• Habilitar a alternância do tema</li>
+  </ul>
+</div>
+
+<script>
+  function addTask() {
+    const input = document.getElementById("taskInput");
+    const list = document.getElementById("taskList");
+
+    if (input.value.trim() !== "") {
+      const li = document.createElement("li");
+      li.textContent = "• " + input.value;
+      list.appendChild(li);
+      input.value = "";
+    }
+  }
+
+  function toggleTheme() {
+    document.body.classList.toggle("light");
+  }
+</script>
+
+</body>
+</html>

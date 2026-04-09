@@ -1,0 +1,187 @@
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* Corpo da página */
+body {
+  background-color: #000;
+  color: #bfff00;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* Container da lista */
+.container {
+  background-color: #111;
+  padding: 30px 40px;
+  border-radius: 12px;
+  box-shadow: 0 0 15px #7fff00aa;
+  width: 600px;
+}
+
+/* Título principal */
+h1 {
+  font-size: 2.8rem;
+  margin-bottom: 20px;
+}
+
+/* Subtítulo */
+h3 {
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+}
+
+/* Área do input + botão */
+.input-area {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+/* Input */
+input[type="text"] {
+  flex: 1;
+  padding: 12px 15px;
+  border-radius: 8px;
+  border: 1px solid #333;
+  background-color: #000;
+  color: #bfff00;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+input[type="text"]:focus {
+  border-color: #7fff00;
+}
+
+/* Botão adicionar */
+button {
+  padding: 12px 20px;
+  background-color: #bfff00;
+  border: none;
+  border-radius: 8px;
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #a1e600;
+}
+
+/* Lista de tarefas */
+ul {
+  list-style-type: none;
+}
+
+li {
+  background-color: #000;
+  border: 1px solid #333;
+  padding: 12px 15px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #bfff00;
+  font-weight: 600;
+}
+
+/* Botão remover da tarefa */
+li button {
+  background-color: #ff4c4c;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+li button:hover {
+  background-color: #e04343;
+}
+
+/* Botão tema claro/escuro */
+.tema {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  border: none;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  background-color: #bfff00;
+  color: #000;
+  transition: background-color 0.3s ease;
+}
+
+.tema:hover {
+  background-color: #a1e600;
+}
+
+/* Tema claro */
+body.light {
+  background-color: #f9f9f9;
+  color: #222;
+}
+
+body.light .container {
+  background-color: #fff;
+  box-shadow: 0 0 15px #a1a1a1;
+}
+
+body.light input[type="text"] {
+  background-color: #eee;
+  color: #222;
+  border-color: #bbb;
+}
+
+body.light input[type="text"]:focus {
+  border-color: #666;
+}
+
+body.light button {
+  background-color: #222;
+  color: #fff;
+}
+
+body.light button:hover {
+  background-color: #444;
+}
+
+body.light li {
+  background-color: #f2f2f2;
+  border-color: #ccc;
+  color: #222;
+}
+
+body.light li button {
+  background-color: #d9534f;
+  color: white;
+}
+
+body.light li button:hover {
+  background-color: #c9302c;
+}
+
+body.light .tema {
+  background-color: #222;
+  color: #fff;
+}
+
+body.light .tema:hover {
+  background-color: #444;
+}
